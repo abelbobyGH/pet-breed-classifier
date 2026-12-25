@@ -1,5 +1,7 @@
 # What breed is it?
 
+**Try it: <https://abelbobygh.github.io/pet-breed-classifier/>**
+
 Choose a photo of a cat or dog, and this page names its breed and shows which parts of the photo pointed to it. It knows 37 breeds. The model runs in your browser, so **your photo never leaves your device**.
 
 It started as a college assignment that was right 79% of the time. This version is right **95%** of the time on the same test photos.
@@ -11,7 +13,7 @@ It started as a college assignment that was right 79% of the time. This version 
 | Bombay cats recognised (88 photos) | 0 | **87** |
 | Cat or dog right | | 99.9% |
 
-## Open the page
+## Run it yourself
 
 It is a plain web page with no build step, but it needs a local server. From this folder:
 
@@ -21,7 +23,11 @@ python -m http.server 8092 --directory web
 
 Then open <http://localhost:8092>. The samples work at once. Your first own photo downloads the model (49 MB with the software that runs it), and later ones take about a quarter of a second on my laptop.
 
-To put it online, host the `web` folder on any static host, such as GitHub Pages.
+The `gh-pages` branch is a copy of `web`, and GitHub Pages hosts it. After committing a change to `web`, publish it with:
+
+```powershell
+git subtree push --prefix web origin gh-pages
+```
 
 ## The cat it could never name
 
@@ -93,6 +99,6 @@ Every number here is in `results/`.
 
 ## Credits
 
-- Photos: [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/) by O. M. Parkhi, A. Vedaldi, A. Zisserman and C. V. Jawahar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The copies in `web/samples/` keep that licence.
+- Photos: [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/) by O. M. Parkhi, A. Vedaldi, A. Zisserman and C. V. Jawahar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The copies in `web/samples/` and `web/preview.jpg` keep that licence.
 - Sunflower: [Svetoslav Nikolov](https://www.flickr.com/photos/svenikolov/5923085671/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT) and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (OFL).
