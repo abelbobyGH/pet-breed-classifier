@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What breed is it?</title>
+<meta name="description" content="Name the breed of a cat or dog from a photo, and see what the model looked at. Your photo stays on your device.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23cfe23a'/%3E%3Cpath d='M5 6c8 4 8 16 0 20M27 6c-8 4-8 16 0 20' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="try" aria-labelledby="title">
+    <header>
+      <h1 id="title">What breed is it?</h1>
+      <p>Choose a photo of a cat or dog. It never leaves your device.</p>
+    </header>
+
+    <div class="photo" id="drop">
+      <div class="frame" id="frame">
+        <img id="photo" alt="">
+        <canvas id="shade-a" class="shade" aria-hidden="true"></canvas>
+        <canvas id="shade-b" class="shade" aria-hidden="true"></canvas>
+      </div>
+      <p class="drop-here" aria-hidden="true">Drop the photo here</p>
+    </div>
+
+    <div class="answer">
+      <div aria-live="polite" id="says">
+        <p class="breed" id="breed">&nbsp;</p>
+        <p class="sure" id="sure">&nbsp;</p>
+      </div>
+      <div class="guesses" id="guesses" role="group" aria-label="Closest breeds. Choose one to see its evidence."></div>
+      <label class="look"><input id="look" type="checkbox" checked> <span>Show what it looked at</span></label>
+      <p class="hint" id="hint">&nbsp;</p>
+    </div>
+
+    <div class="choose">
+      <label class="button" for="file" id="choose">Choose a photo</label>
+      <input id="file" type="file" accept="image/*">
+      <div class="loading" id="loading" hidden>
+        <p id="loading-text"></p>
+        <progress id="progress" max="1" value="0" aria-labelledby="loading-text"></progress>
+      </div>
+      <p class="problem" id="problem" role="status"></p>
+    </div>
+
+    <div class="samples">
+      <h2>Or try one of these</h2>
+      <div id="samples"></div>
+    </div>
+  </section>
+
+  <section class="known" aria-labelledby="known-title">
+    <h2 id="known-title">The 37 breeds it knows</h2>
+    <p>How often it names each breed correctly, on 3,669 photos it had never seen. The hollow dot is my first version, and the solid dot is this one.</p>
+    <div class="tabs" role="group" aria-label="Which breeds to show">
+      <button type="button" data-show="all" aria-pressed="true">All 37</button>
+      <button type="button" data-show="cat" aria-pressed="false">12 cats</button>
+      <button type="button" data-show="dog" aria-pressed="false">25 dogs</button>
+    </div>
+    <div class="scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+    <ul id="chart"></ul>
+  </section>
+
+  <section class="bombay" aria-labelledby="bombay-title">
+    <img src="samples/bombay_30.jpg" alt="A black Bombay cat lying on a rug" loading="lazy" width="500" height="375">
+    <div>
+      <h2 id="bombay-title">The cat it could never name</h2>
+      <p>My first version was right 79% of the time, but it missed all 88 Bombay cats in the test. An overall score hides that kind of failure.</p>
+      <p>I replaced only the last layer of that network. Bombays went from 0% to 94%, so the network could see the difference all along. When I trained the new layer with no Bombay photos, it fell back to exactly 0%. The first version behaves as if it never learned from one.</p>
+      <p>This version starts from a stronger network and trains all of it. It names 99% of Bombays, and 95% of all the photos.</p>
+    </div>
+  </section>
+
+  <section class="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">When not to trust it</h2>
+    <dl>
+      <div><dt>Bull breeds</dt><dd>It names only 65% of American Pit Bull Terriers. It often calls them Staffordshire Bull Terriers or American Bulldogs, and can be very sure while wrong.</dd></div>
+      <div><dt>Mixed breeds and other breeds</dt><dd>It only knows the 37 breeds above, so it will name the closest one or say it isn’t sure.</dd></div>
+      <div><dt>Photos with no pet</dt><dd>It said “not sure” for 99.7% of 600 flower photos. I haven’t tested other animals.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer>
+  <p>Pet photos: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet Dataset</a> by O. M. Parkhi, A. Vedaldi, A. Zisserman and C. V. Jawahar, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Sunflower: <a href="https://www.flickr.com/photos/svenikolov/5923085671/">Svetoslav Nikolov</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+</footer>
+<noscript><p class="problem">This page needs JavaScript to look at photos.</p></noscript>
+<script src="app.js" type="module"></script>
+</body>
+</html>
