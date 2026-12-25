@@ -1,0 +1,14 @@
+{
+ "first_version": {
+  "accuracy": 0.792,
+  "bombay_found": 0.0
+ },
+ "new_last_layer": {
+  "accuracy": 0.895,
+  "bombay_found": 0.943
+ },
+ "new_last_layer_trained_without_any_bombay": {
+  "accuracy": 0.882,
+  "bombay_found": 0.0
+ }
+}

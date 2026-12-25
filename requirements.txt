@@ -1,0 +1,8 @@
+# For training on an NVIDIA card, install torch and torchvision from https://pytorch.org first
+torch>=2.6
+torchvision>=0.21
+numpy>=2.0
+pillow>=10
+onnx>=1.17
+onnxruntime>=1.20
+pytest>=8.0

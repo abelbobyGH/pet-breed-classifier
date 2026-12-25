@@ -1,0 +1,103 @@
+{
+ "test_photos": 3669,
+ "accuracy": 0.9466,
+ "accuracy_cats": 0.9265,
+ "accuracy_dogs": 0.9562,
+ "right_in_top_3": 0.9902,
+ "cat_or_dog_right": 0.9992,
+ "validation_accuracy": 0.9673,
+ "test_photos_also_in_training": 19,
+ "accuracy_without_them": 0.9463,
+ "temperature": 0.64,
+ "confidence_gap_before": 0.0946,
+ "confidence_gap_after": 0.0227,
+ "not_sure_below": 0.641,
+ "breed_named": 0.9752,
+ "accuracy_when_named": 0.9592,
+ "evidence_on_animal": 0.704,
+ "photo_covered_by_animal": 0.423,
+ "strongest_square_on_animal": 0.976,
+ "accuracy_hiding_important_squares": 0.755,
+ "accuracy_hiding_random_squares": 0.934,
+ "per_breed": {
+  "American Pit Bull Terrier": 0.65,
+  "Staffordshire Bull Terrier": 0.753,
+  "Ragdoll": 0.84,
+  "British Shorthair": 0.85,
+  "Egyptian Mau": 0.897,
+  "Maine Coon": 0.9,
+  "Miniature Pinscher": 0.9,
+  "Birman": 0.91,
+  "Russian Blue": 0.92,
+  "Boxer": 0.939,
+  "American Bulldog": 0.94,
+  "Persian": 0.94,
+  "Abyssinian": 0.949,
+  "Basset Hound": 0.95,
+  "Chihuahua": 0.96,
+  "Siamese": 0.96,
+  "Beagle": 0.97,
+  "Bengal": 0.98,
+  "English Setter": 0.98,
+  "Great Pyrenees": 0.98,
+  "Havanese": 0.98,
+  "Keeshond": 0.98,
+  "Pug": 0.98,
+  "Wheaten Terrier": 0.98,
+  "Bombay": 0.989,
+  "English Cocker Spaniel": 0.99,
+  "Newfoundland": 0.99,
+  "Pomeranian": 0.99,
+  "Saint Bernard": 0.99,
+  "Scottish Terrier": 0.99,
+  "Shiba Inu": 0.99,
+  "Sphynx": 0.99,
+  "German Shorthaired Pointer": 1.0,
+  "Japanese Chin": 1.0,
+  "Leonberger": 1.0,
+  "Samoyed": 1.0,
+  "Yorkshire Terrier": 1.0
+ },
+ "most_common_mistakes": [
+  {
+   "breed": "American Pit Bull Terrier",
+   "called": "Staffordshire Bull Terrier",
+   "photos": 17
+  },
+  {
+   "breed": "Ragdoll",
+   "called": "Birman",
+   "photos": 12
+  },
+  {
+   "breed": "American Pit Bull Terrier",
+   "called": "American Bulldog",
+   "photos": 12
+  },
+  {
+   "breed": "Egyptian Mau",
+   "called": "Bengal",
+   "photos": 9
+  },
+  {
+   "breed": "Staffordshire Bull Terrier",
+   "called": "American Pit Bull Terrier",
+   "photos": 9
+  },
+  {
+   "breed": "Staffordshire Bull Terrier",
+   "called": "American Bulldog",
+   "photos": 8
+  },
+  {
+   "breed": "Maine Coon",
+   "called": "Bengal",
+   "photos": 6
+  },
+  {
+   "breed": "Birman",
+   "called": "Ragdoll",
+   "photos": 5
+  }
+ ]
+}
